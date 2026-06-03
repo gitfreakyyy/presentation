@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Inter, system-ui, sans-serif">
+  <!-- background -->
+  <rect width="600" height="360" fill="#faf7ef"/>
+
+  <!-- title -->
+  <text x="300" y="32" text-anchor="middle" font-family="Iowan Old Style, Palatino, serif"
+        font-style="italic" font-size="22" fill="#1b2620">Sensor &amp; forcing network</text>
+  <text x="300" y="54" text-anchor="middle" font-size="13" fill="#555">streams feed the simulator in real time</text>
+
+  <!-- central model hub -->
+  <rect x="240" y="160" width="120" height="60" rx="10" fill="#2e7d32" stroke="#1f5722" stroke-width="2"/>
+  <text x="300" y="186" text-anchor="middle" font-size="14" fill="white" font-weight="700">GreenhousesJL</text>
+  <text x="300" y="206" text-anchor="middle" font-size="11" fill="#cde2d0">simulator</text>
+
+  <!-- sensor nodes around -->
+  <!-- RGB camera (top-left) -->
+  <g transform="translate(90 90)">
+    <rect x="-30" y="-20" width="60" height="40" rx="6" fill="#fff" stroke="#46627a" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="10" fill="#3a4252"/>
+    <circle cx="0" cy="0" r="5" fill="#cde2f0"/>
+    <text x="0" y="40" text-anchor="middle" font-size="11" fill="#222" font-weight="600">RGB camera</text>
+    <text x="0" y="54" text-anchor="middle" font-size="10" fill="#555" font-style="italic">SAM 3 + YOLO</text>
+  </g>
+  <line x1="120" y1="105" x2="240" y2="175" stroke="#5e6c83" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- T / RH probe (top-right) -->
+  <g transform="translate(510 90)">
+    <rect x="-25" y="-22" width="50" height="44" rx="6" fill="#fff" stroke="#46627a" stroke-width="1.5"/>
+    <rect x="-10" y="-15" width="20" height="22" rx="2" fill="#cde2f0"/>
+    <text x="0" y="2" text-anchor="middle" font-size="9" fill="#1a73a8" font-weight="700">T/RH</text>
+    <text x="0" y="40" text-anchor="middle" font-size="11" fill="#222" font-weight="600">T / RH probe</text>
+    <text x="0" y="54" text-anchor="middle" font-size="10" fill="#555" font-style="italic">in-canopy</text>
+  </g>
+  <line x1="485" y1="105" x2="360" y2="175" stroke="#5e6c83" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Pyranometer (bottom-left) -->
+  <g transform="translate(90 290)">
+    <circle cx="0" cy="0" r="22" fill="#fff" stroke="#46627a" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="12" fill="#d6b048"/>
+    <line x1="0" y1="-22" x2="0" y2="-30" stroke="#d6b048" stroke-width="2"/>
+    <line x1="0" y1="22" x2="0" y2="30" stroke="#d6b048" stroke-width="2"/>
+    <line x1="-22" y1="0" x2="-30" y2="0" stroke="#d6b048" stroke-width="2"/>
+    <line x1="22" y1="0" x2="30" y2="0" stroke="#d6b048" stroke-width="2"/>
+    <text x="0" y="50" text-anchor="middle" font-size="11" fill="#222" font-weight="600">Pyranometer</text>
+    <text x="0" y="64" text-anchor="middle" font-size="10" fill="#555" font-style="italic">global radiation</text>
+  </g>
+  <line x1="120" y1="280" x2="240" y2="205" stroke="#5e6c83" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- Soil moisture probe (bottom-right) -->
+  <g transform="translate(510 290)">
+    <rect x="-12" y="-22" width="24" height="44" rx="3" fill="#fff" stroke="#46627a" stroke-width="1.5"/>
+    <line x1="0" y1="-22" x2="0" y2="22" stroke="#46627a" stroke-width="1"/>
+    <rect x="-3" y="22" width="6" height="14" fill="#6b5230"/>
+    <text x="0" y="50" text-anchor="middle" font-size="11" fill="#222" font-weight="600">Soil probe</text>
+    <text x="0" y="64" text-anchor="middle" font-size="10" fill="#555" font-style="italic">θ, T_soil</text>
+  </g>
+  <line x1="495" y1="280" x2="360" y2="205" stroke="#5e6c83" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- TMY weather forcing (bottom center) -->
+  <g transform="translate(300 305)">
+    <circle cx="-12" cy="0" r="12" fill="#cde2f0" stroke="#1a73a8" stroke-width="1.2"/>
+    <circle cx="6" cy="2" r="8" fill="#cde2f0" stroke="#1a73a8" stroke-width="1.2"/>
+    <circle cx="14" cy="-4" r="6" fill="#cde2f0" stroke="#1a73a8" stroke-width="1.2"/>
+    <text x="0" y="34" text-anchor="middle" font-size="11" fill="#222" font-weight="600">Weather forcing</text>
+    <text x="0" y="48" text-anchor="middle" font-size="10" fill="#555" font-style="italic">PVGIS TMY, forecast</text>
+  </g>
+  <line x1="300" y1="285" x2="300" y2="220" stroke="#5e6c83" stroke-width="1.3" stroke-dasharray="4 3"/>
+
+  <!-- arrows showing data flow -->
+  <text x="155" y="158" font-size="10" fill="#5a5a78" font-style="italic">LAI</text>
+  <text x="430" y="158" font-size="10" fill="#5a5a78" font-style="italic">T, RH</text>
+  <text x="155" y="252" font-size="10" fill="#5a5a78" font-style="italic">I_glob</text>
+  <text x="430" y="252" font-size="10" fill="#5a5a78" font-style="italic">θ_soil</text>
+</svg>

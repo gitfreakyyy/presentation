@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thesis presentation · greenhouse renovation &amp; agrivoltaic</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Title slide: épuré, sans logos sur le contenu */
+  .title-clean { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; }
+  .title-clean .eyebrow { font-size: 20px; letter-spacing: .3em; color: var(--ink-dim); text-transform: uppercase; margin: 0 0 36px; }
+  .title-clean h1 { font-family: var(--serif); font-size: 118px; font-weight: 500; margin: 0; line-height: 1.05; max-width: 1700px; color: var(--ink); }
+  .title-clean h1 .accent { color: inherit; font-style: normal; }
+  .title-clean .subtitle { font-size: 30px; color: var(--ink-dim); margin: 32px auto 0; max-width: 1200px; line-height: 1.45; font-weight: 400; }
+  .title-clean .byline { margin-top: 60px; font-size: 28px; color: var(--ink); letter-spacing: .04em; }
+  .title-clean .supervisors {
+    margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; max-width: 1200px; width: 100%;
+    font-size: 21px; color: var(--ink-dim); line-height: 1.6;
+  }
+  .title-clean .supervisors .lab { text-align: center; }
+  .title-clean .supervisors .lab .place {
+    font-size: 17px; color: var(--ink-dim);
+    letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 8px; display: block; font-weight: 600;
+  }
+  .title-clean .supervisors .lab b { color: var(--ink); font-weight: 600; }
+
+  /* Bandeau financeur ALCOTRA : centré en bas, logo agrandi */
+  .funder-strip-bottom {
+    position: absolute; bottom: 60px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; align-items: center; gap: 28px;
+    justify-content: center;
+  }
+  .funder-strip-bottom img { height: 110px; width: auto; object-fit: contain; }
+  .funder-strip-bottom .funder-text { font-size: 14px; color: var(--ink-dim); letter-spacing: .03em; line-height: 1.4; max-width: 360px; }
+  .funder-strip-bottom .funder-text b { color: var(--ink); }
+
+  /* Étirement vertical: header en haut, le bloc principal grandit, accent-block en bas */
+  .slide { display: flex; flex-direction: column; }
+  .slide > header { flex: 0 0 auto; }
+  .slide > .lede { flex: 0 0 auto; font-size: 30px !important; line-height: 1.5; }
+  .slide > .accent-block { margin-top: auto; flex: 0 0 auto; }
+  .slide > .tri-col { flex: 1 1 auto; align-items: stretch; }
+  .slide > .tri-col .col { display: flex; flex-direction: column; }
+  .slide > .duo-col { flex: 1 1 auto; align-items: stretch; }
+  .slide > table.compare { flex: 0 0 auto; }
+  .slide > .card-row { flex: 1 1 auto; align-items: stretch; }
+  .slide > .card-row.cols-1 { display: grid; }
+  .slide > .card-row .card { display: flex; flex-direction: column; justify-content: flex-start; }
+  .slide > .slide-img-full { flex: 1 1 auto; display: flex; align-items: center; }
+  .slide > .slide-img-full img { max-height: 60vh; width: auto; max-width: 100%; margin: 0 auto; }
+
+  /* Génériques content slides — fonts plus grandes */
+  .tri-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; margin-top: 28px; }
+  .tri-col .col { border: 1px solid var(--ink-line); border-radius: 14px; padding: 32px 30px; background: var(--card-bg); }
+  .tri-col .col h3 { margin: 0 0 18px; font-size: 30px; color: var(--green); }
+  .tri-col .col ul { margin: 0; padding-left: 22px; font-size: 21px; line-height: 1.7; }
+  .tri-col .col p { margin: 10px 0; font-size: 21px; line-height: 1.65; }
+
+  .duo-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: stretch; margin-top: 18px; }
+  /* Global bottom clearance on content slides so the footer logos never overlap content */
+  .slide:not([data-slide="1"]) { padding-bottom: 180px !important; }
+  .slide:not([data-slide="1"]) > * { min-height: 0; }
+  /* Slide 5 specifically : force the duo-col height to keep clearance above logos */
+  .slide[data-slide="5"] > .duo-col { height: 760px !important; max-height: 760px !important; flex: 0 0 760px !important; }
+  .slide[data-slide="5"] .left-stack { height: 760px; max-height: 760px; }
+  .slide[data-slide="5"] .fig-pane { height: 760px; max-height: 760px; justify-content: flex-start; gap: 18px; }
+  .slide[data-slide="5"] .fig-pane img { max-height: 260px; object-fit: contain; width: auto; max-width: 100%; margin: 0 auto; display: block; }
+  /* GIF (2nd image in fig-pane) larger than the backward MC scheme */
+  .slide[data-slide="5"] .fig-pane img:nth-of-type(2) { max-height: 420px; }
+  /* Allow the fig-pane to grow to fit both images at full size */
+  .slide[data-slide="5"] .fig-pane { height: auto !important; max-height: 760px; }
+  .slide[data-slide="5"] .card-row { height: 100%; max-height: 100%; }
+  .duo-col .left-stack { display: flex; flex-direction: column; gap: 18px; }
+  .duo-col .left-stack .card-row { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; margin: 0; }
+  .duo-col .left-stack .card-row .card { padding: 26px 28px; }
+  .duo-col .fig-pane { background: var(--card-bg); border: 1px solid var(--ink-line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; overflow: visible; }
+  .duo-col .fig-pane img { width: 100%; height: auto; display: block; border-radius: 8px; transition: transform .28s ease, box-shadow .28s ease; transform-origin: center; cursor: zoom-in; }
+  .duo-col .fig-pane img:hover { transform: scale(1.7); box-shadow: 0 12px 44px rgba(0,0,0,.32); position: relative; z-index: 300; }
+  .duo-col .fig-pane .fig-title { font-size: 18px; font-weight: 600; color: var(--green); text-align: center; margin: 10px 0 2px; }
+  .duo-col .fig-pane .cap { font-size: 16px; color: var(--ink-dim); margin-top: 6px; line-height: 1.4; text-align: center; }
+
+  .card-row { display: grid; gap: 16px; margin: 22px 0; }
+  .card-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .card-row.cols-1 { grid-template-columns: 1fr; }
+  .card-row .card { background: var(--card-bg); border: 1px solid var(--ink-line); border-radius: 12px; padding: 16px 18px; }
+  .card-row .card .num { display: inline-block; width: 28px; height: 28px; border-radius: 50%; background: var(--green); color: white; text-align: center; line-height: 28px; font-weight: 700; font-size: 16px; margin-bottom: 8px; }
+  .card-row .card h4 { margin: 0 0 6px; font-size: 20px; }
+  .card-row .card p { margin: 0; font-size: 17px; color: var(--ink-dim); line-height: 1.5; }
+
+  .accent-block {
+    background: linear-gradient(135deg, rgba(46,125,50,.08), rgba(46,125,50,.02));
+    border-left: 5px solid var(--green);
+    padding: 24px 32px; border-radius: 0 14px 14px 0;
+    margin: 24px 0; font-size: 22px; line-height: 1.6;
+  }
+  .accent-block b { color: var(--green); }
+
+  /* Slide 4 — 5-points "Current focus" : style éditorial typographique, sans icônes */
+  .slide > .focus-flow { flex: 1 1 auto; position: relative; padding-top: 40px; }
+  .focus-flow {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 36px; margin-top: 18px; align-items: stretch;
+  }
+  .focus-item {
+    display: flex; flex-direction: column;
+    text-align: left; position: relative;
+    padding-top: 28px;
+    border-top: 1px solid var(--ink-line);
+  }
+  /* Petit accent vert épais en haut de chaque colonne */
+  .focus-item::before {
+    content: ""; position: absolute; top: -1px; left: 0;
+    width: 64px; height: 3px; background: var(--green);
+  }
+  .focus-item .num {
+    font-family: var(--serif); font-style: italic; font-weight: 500;
+    font-size: 56px; line-height: 1; color: var(--green);
+    margin-bottom: 12px;
+  }
+  .focus-item h4 {
+    margin: 0 0 14px; font-size: 22px; color: var(--ink); font-weight: 600;
+    letter-spacing: -.005em;
+  }
+  .focus-item p {
+    margin: 0; font-size: 17.5px; line-height: 1.55; color: var(--ink); max-width: 340px;
+  }
+  .focus-item p b { color: var(--green); font-weight: 600; }
+  .focus-item .focus-illus {
+    margin-top: 18px; width: 100%; max-width: 340px;
+    height: 200px; object-fit: contain;
+    border-radius: 8px; border: 1px solid var(--ink-line);
+    background: #faf7ef;
+    transition: transform .28s ease, box-shadow .28s ease;
+    transform-origin: center; cursor: zoom-in;
+  }
+  .focus-item .focus-illus:hover {
+    transform: scale(2.0);
+    box-shadow: 0 12px 44px rgba(0,0,0,.32);
+    position: relative; z-index: 300;
+  }
+  /* edge figures zoom inward so they never run off the slide and stay readable */
+  .focus-flow .focus-item:first-child .focus-illus { transform-origin: left center; }
+  .focus-flow .focus-item:nth-child(2) .focus-illus { transform-origin: left center; }
+  .focus-flow .focus-item:nth-child(4) .focus-illus { transform-origin: right center; }
+  .focus-flow .focus-item:last-child .focus-illus  { transform-origin: right center; }
+  .slide > .focus-flow, .focus-item { overflow: visible; }
+  .focus-item .focus-status {
+    margin-top: auto; padding-top: 18px;
+    font-size: 14.5px; line-height: 1.5; color: var(--ink-dim);
+    letter-spacing: .02em; max-width: 340px;
+  }
+  .focus-item .focus-status .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; padding: 3px 10px;
+    border-radius: 3px; background: rgba(46,125,50,.10); color: var(--green);
+    text-transform: uppercase; letter-spacing: .1em; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .focus-item .focus-status .tag::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+  }
+  .focus-item .focus-status .tag.wip { background: rgba(200,130,30,.12); color: #a86b1a; }
+  .focus-item .focus-status .tag.next { background: rgba(80,80,110,.10); color: #5a5a78; }
+
+  /* Slide 8 — 5 pilot-site cards, comfortable size, still clear of footer logos */
+  .slide[data-slide="8"] .card-row .card { padding: 16px 24px; }
+  .slide[data-slide="8"] .card-row .card h4 { font-size: 22px; margin-bottom: 7px; }
+  .slide[data-slide="8"] .card-row .card p { font-size: 17px; line-height: 1.45; }
+
+  /* Slide 3 — let the Gantt SVG grow to use the available vertical space */
+  .slide[data-slide="3"] > svg { flex: 1 1 auto; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; }
+
+  /* Slide 6 — Renovation : illustration + compact category list */
+  .slide > .reno-layout { flex: 1 1 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; margin-top: 18px; align-items: stretch; padding-bottom: 100px; }
+  .reno-svg { width: 100%; height: auto; max-height: 100%; display: block; }
+  .reno-cats { display: flex; flex-direction: column; gap: 14px; }
+  .reno-cat { background: var(--card-bg); border: 1px solid var(--ink-line); border-radius: 10px; padding: 14px 18px; }
+  .reno-cat h4 { margin: 0 0 8px; font-size: 19px; color: var(--green); }
+  .reno-cat ul { margin: 0; padding-left: 18px; font-size: 16px; line-height: 1.55; color: var(--ink); }
+  .reno-cat ul li { margin-bottom: 2px; }
+
+  /* Card row (slides 04, 06, 09) — plus généreux */
+  .card-row .card { padding: 24px 28px; }
+  .card-row .card h4 { font-size: 24px; margin-bottom: 12px; }
+  .card-row .card p { font-size: 19px; line-height: 1.55; }
+  .card-row .card .num { width: 34px; height: 34px; line-height: 34px; font-size: 19px; }
+
+  /* Table compare — plus lisible */
+  table.compare { font-size: 20px; }
+  table.compare th, table.compare td { padding: 14px 18px; }
+
+  table.compare { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 16px; }
+  table.compare th, table.compare td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--ink-line); vertical-align: top; }
+  table.compare th { background: var(--card-bg); font-weight: 600; }
+  table.compare td.bad { color: var(--brick); }
+  table.compare td.good { color: var(--green); font-weight: 600; }
+
+  .slide-img-full img { width: 100%; height: auto; object-fit: contain; display: block; margin: 18px auto; }
+
+  /* Nav bar masquée visuellement (deck.js l'utilise en background, arrows OK) */
+  nav.nav { position: fixed; top: -9999px; left: -9999px; opacity: 0; pointer-events: none; }
+  /* Hide deck.js "↩ contents" backlink injected on every slide */
+  .back-to-summary { display: none !important; }
+
+  /* Footer-strip persistant : logos discrets sur TOUTES slides sauf titre */
+  /* Gauche : financeur (Interreg + ERMESS GREEN). Droite : universités (USMB + UniGe) */
+  .footer-strip-persistent.left {
+    position: fixed; bottom: 22px; left: 60px; z-index: 50;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .footer-strip-persistent.right {
+    position: fixed; bottom: 22px; right: 140px; z-index: 50;
+    display: flex; align-items: center; gap: 20px;
+  }
+
+  /* Page numbers (bottom-right, after the universités logos) */
+  .slide:not([data-slide="1"])::after {
+    content: attr(data-slide) " / 9";
+    position: absolute; bottom: 32px; right: 60px;
+    font-family: var(--serif); font-style: italic; font-size: 18px;
+    color: var(--ink-dim); letter-spacing: .04em;
+    z-index: 55;
+  }
+  .footer-strip-persistent img { height: 56px; width: auto; object-fit: contain; opacity: 0.95; }
+  .footer-strip-persistent .footer-ermess { height: 64px; }
+  .footer-strip-persistent .footer-interreg { height: 70px; opacity: 1.0; }
+  .footer-strip-persistent .footer-sep {
+    display: inline-block; width: 1px; height: 32px; background: var(--ink-line); margin: 0 6px;
+  }
+  /* Caché sur la slide titre (deck.js ajoute .is-title sur #stage) */
+  .is-title .footer-strip-persistent { display: none; }
+  /* Backup : si la slide 1 est active sans deck.js, on cache aussi */
+  body:has(section.slide.active[data-slide="1"]) .footer-strip-persistent { display: none; }
+  .footer-strip-persistent.left .footer-sep,
+  .footer-strip-persistent.right .footer-sep { display: none; }
+
+  /* Logos: CENTRÉS en haut, taille uniforme abaissée */
+  .logos {
+    top: 60px !important;
+    left: 50% !important; right: auto !important;
+    transform: translateX(-50%);
+    justify-content: center !important;
+    gap: 36px !important;
+  }
+  .logos img { height: 80px !important; }
+  .logos .ermess-logo { height: 90px !important; }
+  .logos img:first-child { height: 90px !important; }
+  .logos-sep { height: 56px !important; }
+
+  /* About me slide */
+  .about-grid {
+    display: grid; grid-template-columns: 300px 1fr 1fr; gap: 44px;
+    flex: 1 1 auto; margin-top: 24px;
+  }
+  .about-photo { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .about-photo img { width: 260px; height: 260px; object-fit: cover; border-radius: 50%; border: 4px solid var(--green); }
+  .about-photo .name { font-family: var(--serif); font-size: 26px; color: var(--ink); text-align: center; }
+  .about-photo .role { font-size: 15px; color: var(--ink-dim); text-align: center; line-height: 1.45; }
+  .about-photo .supervisors-block {
+    width: 100%; margin-top: 8px;
+    border-top: 1px solid var(--ink-line); padding-top: 14px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .about-photo .sup-lab .place {
+    font-family: var(--serif); font-style: italic; font-size: 12.5px;
+    color: var(--green); letter-spacing: .12em; text-transform: uppercase;
+    margin-bottom: 3px; display: block;
+  }
+  .about-photo .sup-lab p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink); }
+  .about-photo .sup-lab p b { color: var(--ink); }
+  .about-col { display: flex; flex-direction: column; }
+  .about-col h3 { font-size: 22px; color: var(--green); margin: 0 0 14px; padding-top: 14px; border-top: 1px solid var(--ink-line); }
+  .about-col h3:first-child { padding-top: 0; border-top: none; }
+  .about-col .timeline { display: flex; flex-direction: column; gap: 22px; margin-bottom: 28px; }
+  .about-col .row { display: grid; grid-template-columns: 110px 1fr; gap: 16px; font-size: 18.5px; line-height: 1.55; padding-bottom: 6px; border-bottom: 1px dashed rgba(0,0,0,.06); }
+  .about-col .row:last-child { border-bottom: none; padding-bottom: 0; }
+  .about-col .row .when { color: var(--ink-dim); font-size: 13px; padding-top: 2px; letter-spacing: .03em; }
+  .about-col .row .what b { color: var(--green); }
+  .about-col p.thesis { font-size: 17.5px; line-height: 1.55; margin: 0 0 18px; }
+  .about-col p.thesis b { color: var(--green); }
+  .about-col .skills-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; }
+  .about-col .skill-chip { background: var(--card-bg); border: 1px solid var(--ink-line); padding: 5px 12px; border-radius: 999px; color: var(--ink); }
+
+  /* Lucide icons : style commun appliqué aux <i data-lucide=""> remplacés en SVG */
+  .focus-item .circle [data-lucide], .focus-item .circle svg.lucide {
+    width: 56px; height: 56px; stroke: var(--green); fill: none; stroke-width: 1.8;
+  }
+</style>
+<!-- Lucide icons CDN (test : remplace les SVG inline par <i data-lucide="..."></i>) -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+
+<div id="stage">
+  <main id="deck">
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 01: TITLE (épuré, logos seulement en bandeau bas)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide active" data-slide="1">
+    <div class="bg-grid"></div>
+
+    <!-- Logos institutions en haut: USMB / UniGe / ERMESS GREEN -->
+    <div class="logos">
+      <img src="assets/usmb.png" alt="Université Savoie Mont Blanc" />
+      <span class="logos-sep"></span>
+      <img src="assets/UNIGE.png" alt="Università di Genova" />
+      <span class="logos-sep"></span>
+      <img src="assets/ermess_green.png" alt="ERMESS GREEN" class="ermess-logo" />
+    </div>
+
+    <div class="title-clean">
+      <p class="eyebrow">PhD thesis · USMB ↔ UniGe · cotutelle</p>
+      <h1><span class="accent">Energy efficiency</span> strategies<br/>in sustainable greenhouses culture</h1>
+      <p class="byline">Melchior Duchaufour &middot; LOCIE (USMB) / DIME (UniGe)</p>
+      <div class="supervisors">
+        <div class="lab">
+          <span class="place">USMB · Le Bourget-du-Lac</span>
+          Director: <b>Christophe Ménézo</b> (LOCIE)<br/>
+          Co-director: <b>Laurent Tabourot</b> (SYMME)
+        </div>
+        <div class="lab">
+          <span class="place">UniGe · Genova</span>
+          Director: <b>Marco Fossa</b> (DIME)<br/>
+          Co-director: <b>Samuele Memme</b> (DIME)
+        </div>
+      </div>
+    </div>
+
+    <!-- Bandeau financeur ALCOTRA en bas -->
+    <div class="funder-strip-bottom">
+      <img src="assets/interreg_alcotra.png" alt="Interreg ALCOTRA" />
+      <div class="funder-text">
+        ERMESS GREEN, Interreg France/Italia ALCOTRA 2021/2027<br/>
+        <b>Energy renovation and modelling of existing greenhouses</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 02: ABOUT ME (parcours, master thesis, skills)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="2">
+    <header><h2>About me</h2></header>
+
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="assets/melchior_photo.png" alt="Melchior Duchaufour" />
+        <div class="name">Melchior Duchaufour</div>
+        <div class="role">PhD student, LOCIE (USMB) &amp; DIME (UniGe)<br/>Since October 2025</div>
+        <div class="supervisors-block">
+          <div class="sup-lab">
+            <span class="place">USMB · Le Bourget-du-Lac</span>
+            <p>Dir.: <b>Christophe Ménézo</b> (LOCIE)<br/>Co-dir.: <b>Laurent Tabourot</b> (SYMME)</p>
+          </div>
+          <div class="sup-lab">
+            <span class="place">UniGe · Genova</span>
+            <p>Dir.: <b>Marco Fossa</b> (DIME)<br/>Co-dir.: <b>Samuele Memme</b> (DIME)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-col">
+        <h3>Education</h3>
+        <div class="timeline">
+          <div class="row"><div class="when">2023 / 2025</div><div class="what"><b>Master in Solar Energy (ESBC)</b> &middot; Double degree USMB &amp; UniGe</div></div>
+          <div class="row"><div class="when">2023 / 2025</div><div class="what"><b>MSc Energy Engineering</b> &middot; UniGe &amp; USMB</div></div>
+          <div class="row"><div class="when">2020 / 2022</div><div class="what"><b>Master Génie de l'Habitat</b> (energy &amp; comfort) &middot; Univ. Toulouse III Paul Sabatier</div></div>
+          <div class="row"><div class="when">2017 / 2020</div><div class="what">Bachelor Thermal &amp; Energy Engineering &middot; UFR STGI Belfort</div></div>
+        </div>
+
+        <h3>Master thesis (UFRJ, Rio de Janeiro)</h3>
+        <p class="thesis">
+          <b>CFD framework in OpenFOAM</b> for radiative transfer and urban microclimate simulation. Local Climate Zones (LCZs) analysis, Urban Heat Island (UHI) quantification, validated against experimental measurements. Automated mesh generation &amp; Python post-processing.
+        </p>
+      </div>
+
+      <div class="about-col">
+        <h3>Other experience</h3>
+        <div class="timeline">
+          <div class="row"><div class="when">2024</div><div class="what">Internship at Fundão (Portugal): solar energy &amp; community projects.</div></div>
+          <div class="row"><div class="when">2022 / 2023</div><div class="what">Project management intern, <b>ALTEREA</b> (Paris): energy renovation of residential buildings.</div></div>
+        </div>
+
+        <h3>Interests</h3>
+        <p class="thesis" style="margin-bottom:0;">
+          Energy renovation, agrivoltaic systems, FSPM, building physics, scientific computing, open-source tooling.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 03: PhD CHAPTERS & TIMELINE (Gantt)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="3">
+    <header><h2>PhD chapters &amp; timeline</h2></header>
+
+    <svg viewBox="0 0 1800 620" style="width:100%; max-width:1900px; height:auto; display:block; margin:0 auto;"
+         font-family="Inter, system-ui, sans-serif">
+      <!-- ===== Cotutelle bands : LOCIE (left) and DIME (right) ===== -->
+      <rect x="240" y="0" width="600" height="620" fill="#eaf2ec" opacity="0.55"/>
+      <rect x="840" y="0" width="600" height="620" fill="#f3eee6" opacity="0.55"/>
+      <rect x="1440" y="0" width="240" height="620" fill="#eaf2ec" opacity="0.55"/>
+      <text x="540" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32" letter-spacing="0.15em">LOCIE (USMB)</text>
+      <text x="1140" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#c46a1e" letter-spacing="0.15em">DIME (UniGe)</text>
+      <text x="1560" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#2e7d32" letter-spacing="0.15em">LOCIE (USMB)</text>
+
+      <!-- ===== Year/month axis ===== -->
+      <g font-size="14" fill="#444">
+        <!-- Year 1 -->
+        <text x="240" y="48" text-anchor="start" font-weight="700">Year 1 (Oct 25 / Sep 26)</text>
+        <text x="840" y="48" text-anchor="start" font-weight="700">Year 2 (Oct 26 / Sep 27)</text>
+        <text x="1440" y="48" text-anchor="start" font-weight="700">Year 3 (Oct 27 / Sep 28)</text>
+      </g>
+      <!-- month grid lines -->
+      <g stroke="#ddd" stroke-width="1" stroke-dasharray="2 3">
+        <!-- 36 months: 240..1680, 40px each -->
+        <line x1="240"  y1="60" x2="240"  y2="560"/>
+        <line x1="350"  y1="60" x2="350"  y2="560"/>
+        <line x1="450"  y1="60" x2="450"  y2="560"/>
+        <line x1="550"  y1="60" x2="550"  y2="560"/>
+        <line x1="650"  y1="60" x2="650"  y2="560"/>
+        <line x1="750"  y1="60" x2="750"  y2="560"/>
+        <line x1="840"  y1="60" x2="840"  y2="560"/>
+        <line x1="940"  y1="60" x2="940"  y2="560"/>
+        <line x1="1040" y1="60" x2="1040" y2="560"/>
+        <line x1="1140" y1="60" x2="1140" y2="560"/>
+        <line x1="1240" y1="60" x2="1240" y2="560"/>
+        <line x1="1340" y1="60" x2="1340" y2="560"/>
+        <line x1="1440" y1="60" x2="1440" y2="560"/>
+        <line x1="1540" y1="60" x2="1540" y2="560"/>
+        <line x1="1640" y1="60" x2="1640" y2="560"/>
+      </g>
+      <!-- Quarter labels -->
+      <g font-size="11" fill="#888" font-style="italic">
+        <text x="295" y="74" text-anchor="middle">Q4 25</text>
+        <text x="395" y="74" text-anchor="middle">Q1 26</text>
+        <text x="495" y="74" text-anchor="middle">Q2 26</text>
+        <text x="595" y="74" text-anchor="middle">Q3 26</text>
+        <text x="695" y="74" text-anchor="middle">Q4 26</text>
+        <text x="795" y="74" text-anchor="middle">Q1 27</text>
+        <text x="895" y="74" text-anchor="middle">Q2 27</text>
+        <text x="995" y="74" text-anchor="middle">Q3 27</text>
+        <text x="1095" y="74" text-anchor="middle">Q4 27</text>
+        <text x="1195" y="74" text-anchor="middle">Q1 28</text>
+        <text x="1295" y="74" text-anchor="middle">Q2 28</text>
+        <text x="1395" y="74" text-anchor="middle">Q3 28</text>
+        <text x="1495" y="74" text-anchor="middle">Q4 28</text>
+        <text x="1595" y="74" text-anchor="middle">Q1 29</text>
+      </g>
+
+      <!-- ===== TRACK 1: Literature review & gaps ===== -->
+      <text x="232" y="118" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Literature review &amp; gaps</text>
+      <rect x="240" y="100" width="460" height="32" rx="6" fill="#46627a"/>
+      <text x="265" y="121" font-size="14" fill="white" font-weight="600">Plant modeling / Innovative Materials / PV Integration</text>
+
+      <!-- ===== TRACK 2: Simulation tool (GreenhousesJL) ===== -->
+      <text x="232" y="178" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Simulation tool</text>
+      <rect x="240" y="160" width="1200" height="32" rx="6" fill="#2e7d32"/>
+      <text x="265" y="181" font-size="14" fill="white" font-weight="600">GreenhousesJL: core engine, agrivoltaic, renovation library, validation</text>
+      <!-- subphases inside -->
+      <line x1="450" y1="160" x2="450" y2="192" stroke="white" stroke-width="2"/>
+      <line x1="840" y1="160" x2="840" y2="192" stroke="white" stroke-width="2"/>
+      <line x1="1140" y1="160" x2="1140" y2="192" stroke="white" stroke-width="2"/>
+
+      <!-- ===== TRACK 3: Agrivoltaic case study (5 May 26 → 25 Jun 26 intensive phase) ===== -->
+      <text x="232" y="238" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Agrivoltaic study</text>
+      <rect x="557" y="220" width="83" height="32" rx="6" fill="#c46a1e"/>
+      <text x="650" y="241" font-size="14" fill="#1b2620" font-weight="600">FSPM cucumber, 4 PV layouts, climate × season, density (40 / 80 plants)</text>
+
+      <!-- ===== TRACK 4: Renovation: materials library + retrofit feedback ===== -->
+      <text x="232" y="298" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Renovation studies</text>
+      <rect x="440" y="280" width="640" height="32" rx="6" fill="#c44a1e"/>
+      <text x="600" y="301" font-size="14" fill="white" font-weight="600">Materials library construction, retrofit case studies</text>
+
+      <!-- ===== TRACK 5: Webapp (interactive viz) ===== -->
+      <text x="232" y="358" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Webapp</text>
+      <rect x="500" y="340" width="900" height="32" rx="6" fill="#1a73a8"/>
+      <text x="525" y="361" font-size="14" fill="white" font-weight="600">3D viewer, results dashboard, retrofit configurator</text>
+
+      <!-- ===== TRACK 6: Sensors & monitoring (Savona pilot) ===== -->
+      <text x="232" y="418" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Sensors &amp; monitoring</text>
+      <rect x="840" y="400" width="640" height="32" rx="6" fill="#6a4ec4"/>
+      <text x="865" y="421" font-size="14" fill="white" font-weight="600">Savona pilot instrumentation, LAI vision (SAM3+YOLO), data assimilation</text>
+
+      <!-- ===== TRACK 7: Writing + defense ===== -->
+      <text x="232" y="478" text-anchor="end" font-size="16" font-weight="600" fill="#1b2620">Writing &amp; defense</text>
+      <rect x="1240" y="460" width="380" height="32" rx="6" fill="#7a4a1f"/>
+      <text x="1265" y="481" font-size="14" fill="white" font-weight="600">Thesis writing, papers, defense</text>
+
+      <!-- ===== Milestones (diamonds) ===== -->
+      <g>
+        <!-- PhD start Oct 25 -->
+        <polygon points="240,540 252,552 240,564 228,552" fill="#d14343"/>
+        <text x="240" y="588" text-anchor="middle" font-size="12" fill="#d14343" font-weight="700">PhD start<tspan x="240" dy="14">Oct 25</tspan></text>
+
+        <!-- LOCIE → DIME move Oct 26 -->
+        <polygon points="840,540 852,552 840,564 828,552" fill="#c46a1e"/>
+        <text x="840" y="588" text-anchor="middle" font-size="12" fill="#c46a1e" font-weight="700">Move DIME<tspan x="840" dy="14">Oct 26</tspan></text>
+
+        <!-- Back to LOCIE Oct 27 (assume) -->
+        <polygon points="1440,540 1452,552 1440,564 1428,552" fill="#2e7d32"/>
+        <text x="1440" y="588" text-anchor="middle" font-size="12" fill="#2e7d32" font-weight="700">Back LOCIE<tspan x="1440" dy="14">Oct 27</tspan></text>
+
+        <!-- Defense -->
+        <polygon points="1620,540 1632,552 1620,564 1608,552" fill="#7a4a1f"/>
+        <text x="1620" y="588" text-anchor="middle" font-size="12" fill="#7a4a1f" font-weight="700">Defense<tspan x="1620" dy="14">Sep 28</tspan></text>
+      </g>
+
+      <!-- Today marker (5 June 2026) : badge raised above the quarter labels to avoid overlap -->
+      <line x1="608" y1="60" x2="608" y2="510" stroke="#d14343" stroke-width="2" stroke-dasharray="6 4"/>
+      <rect x="588" y="30" width="46" height="20" rx="10" fill="#d14343"/>
+      <text x="611" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="white">today</text>
+      <line x1="611" y1="40" x2="608" y2="60" stroke="#d14343" stroke-width="1.5"/>
+    </svg>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 03: THE COUPLING GAP
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="4">
+    <header><h2>The Julia model and its integration</h2></header>
+    <div class="focus-flow">
+      <div class="focus-item">
+        <div class="num">01</div>
+        <h4>Envelope ODE</h4>
+        <p>Greenhouse shell discretised (walls, cover, floor, soil layers, air) into an <b>energy &amp; mass balance</b> solved every timestep.</p>
+        <img src="assets/envelope_ode_states.png" alt="Envelope ODE 14 state variables over 24 hours, solver steps marked" class="focus-illus" />
+      </div>
+
+      <div class="focus-item">
+        <div class="num">02</div>
+        <h4>Plant growth model</h4>
+        <p>Right <b>level of detail</b> (1D vs 3D FSPM) and explicit <b>heterogeneity</b>: rank, age, light history, position under PV.</p>
+        <img src="assets/fspm_canopy_aPPFD.png" alt="Samlab 80-plant FSPM canopy with each leaf coloured by absorbed PPFD" class="focus-illus" />
+      </div>
+
+      <div class="focus-item">
+        <div class="num">03</div>
+        <h4>Control &amp; setpoints</h4>
+        <p>Decision-making inside the loop: heating, ventilation, screens, irrigation, compared across <b>climate &amp; retrofit</b> strategies.</p>
+        <img src="assets/control_setpoint.svg" alt="Setpoint band with measured T_air and vent action timeline" class="focus-illus" />
+      </div>
+
+      <div class="focus-item">
+        <div class="num">04</div>
+        <h4>Sensors &amp; forcing</h4>
+        <p>Real sensor streams (RGB-D, pyranometer, soil) and <b>weather forcing</b> as boundary conditions; calibration &amp; data assimilation.</p>
+        <img src="assets/sensors_network.svg" alt="Sensor and weather forcing network feeding the simulator" class="focus-illus" />
+      </div>
+
+      <div class="focus-item">
+        <div class="num">05</div>
+        <h4>Webapp</h4>
+        <p>3D web interface: scene editor, retrofit configurator, results dashboard</b>.</p>
+        <img src="assets/webapp_phone_mockup.svg" alt="Mobile webapp mockup with ERMESS GREEN branding" class="focus-illus" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 04: THE TOOL
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="5">
+    <header><h2>GreenhousesJL architecture</h2></header>
+    <div class="duo-col">
+      <div class="left-stack">
+        <div class="card-row cols-1">
+          <div class="card">
+            <h4>Envelope shell ODE</h4>
+            <p>Runge Kutta solver, 14 equations to get the inside temperature of the greenhouse as well as the relative humidity derived from the transpiration of the plants and the evaporation.</p>
+          </div>
+          <div class="card">
+            <h4>3D radiation × FSPM coupling</h4>
+            <p>Per&nbsp;Leaf Monte&nbsp;Carlo calculated for diffuse direct (scattering included).<br/>
+            This is coupled with Plantbiophysics.jl package (Vezy 2023).<br/>
+            Irradiation model cross-validated against ArchimedLight.</p>
+          </div>
+          <div class="card">
+            <h4>Materials library</h4>
+            <p>Current state : 50 components (variety of glazings, common insulation materials used in buildings, innovative insulation or reflective materials, PV integrations).</p>
+          </div>
+        </div>
+      </div>
+      <div class="fig-pane">
+        <img src="assets/agrivolt_backward_mc.png" alt="Backward MC scheme" />
+        <p class="fig-title">Per-leaf radiation model</p>
+        <p class="cap">Backward Monte&nbsp;Carlo principle: each leaf casts its own rays toward sky (diffuse) and sun (direct).</p>
+        <img src="assets/growth_pv_alternating.gif" alt="Greenhouse growth with alternating PV layouts"
+             style="margin-top:-100px; border-radius:8px;" />
+        <p class="cap">FSPM Pao cucumber days 9 to 59 in the reconstructed Samlab greenhouse (alternating between four configurations).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 06: AGRIVOLTAIC COMPLETE (principle + layouts + results)
+       ════════════════════════════════════════════════════════════ -->
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 08: RENOVATION & MATERIALS LIBRARY
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="6">
+    <header><h2>Renovating existing greenhouses</h2></header>
+    <div class="reno-layout">
+      <!-- ═══════════ ILLUSTRATION (cross-section, animated) ═══════════ -->
+      <svg class="reno-svg" viewBox="-40 0 1140 560" xmlns="http://www.w3.org/2000/svg"
+           font-family="Inter, system-ui, sans-serif">
+        <defs>
+          <pattern id="hatch-insul" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
+            <rect width="8" height="8" fill="#e8d290"/>
+            <line x1="0" y1="0" x2="0" y2="8" stroke="#a8852f" stroke-width="1.5"/>
+          </pattern>
+          <pattern id="reflect-film" patternUnits="userSpaceOnUse" width="14" height="14">
+            <rect width="14" height="14" fill="#dde7f0"/>
+            <polygon points="2,2 6,2 4,5" fill="#ffffff" opacity="0.95"/>
+            <polygon points="8,7 12,7 10,10" fill="#ffffff" opacity="0.95"/>
+          </pattern>
+          <pattern id="soil" patternUnits="userSpaceOnUse" width="6" height="6">
+            <rect width="6" height="6" fill="#d2b48c"/>
+            <circle cx="2" cy="2" r=".5" fill="#a07c45"/>
+            <circle cx="5" cy="4" r=".5" fill="#a07c45"/>
+          </pattern>
+          <marker id="arrow-leader" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M0 2 L9 5 L0 8 Z" fill="#2e7d32"/>
+          </marker>
+          <marker id="arrow-air" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 2 L9 5 L0 8 Z" fill="#1a73a8"/>
+          </marker>
+          <marker id="arrow-sun" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 2 L9 5 L0 8 Z" fill="#e98a1a"/>
+          </marker>
+        </defs>
+
+        <!-- Ground (inside viewBox) -->
+        <rect x="80" y="460" width="940" height="32" fill="url(#soil)" stroke="#6b5230" stroke-width="1"/>
+
+        <!-- Greenhouse cover (slightly larger : ridge at y=80, walls 110→990) -->
+        <path d="M 110 260 L 550 80 L 990 260 Z M 110 460 L 990 460 L 990 260 L 110 260 Z"
+              fill="#a8c2d4" fill-opacity="0.18" stroke="#46627a" stroke-width="2"/>
+        <line x1="110" y1="260" x2="990" y2="260" stroke="#46627a" stroke-width="1.5"/>
+
+        <!-- INSULATION on west wall only (right side gets a reflective roof film instead) -->
+        <rect x="80" y="260" width="22" height="200" fill="url(#hatch-insul)" stroke="#a8852f" stroke-width="1.5"/>
+
+        <!-- REFLECTIVE FILM on UPPER half of north (right) slope. Slope (550,80)→(990,260) -->
+        <g transform="translate(565 89) rotate(22.25)">
+          <rect x="0" y="-9" width="290" height="14" fill="url(#reflect-film)" stroke="#7a90a8" stroke-width="1"/>
+        </g>
+        <!-- Sun rays bouncing off the reflective film (3 incident + reflected pairs, all inside film) -->
+        <g>
+          <line x1="660" y1="0"   x2="670" y2="129" stroke="#e98a1a" stroke-width="2" marker-end="url(#arrow-sun)"/>
+          <line x1="670" y1="129" x2="760" y2="40"  stroke="#e98a1a" stroke-width="2" marker-end="url(#arrow-sun)" opacity="0.85"/>
+          <line x1="740" y1="0"   x2="750" y2="162" stroke="#e98a1a" stroke-width="2" marker-end="url(#arrow-sun)"/>
+          <line x1="750" y1="162" x2="840" y2="74"  stroke="#e98a1a" stroke-width="2" marker-end="url(#arrow-sun)" opacity="0.85"/>
+          <line x1="820" y1="0"   x2="830" y2="194" stroke="#e98a1a" stroke-width="2" marker-end="url(#arrow-sun)"/>
+          <line x1="830" y1="194" x2="920" y2="107" stroke="#e98a1a" stroke-width="2" marker-end="url(#arrow-sun)" opacity="0.85"/>
+        </g>
+
+        <!-- PV ARRAY on south (left) slope. Slope (110,260)→(550,80), angle≈-22.25° -->
+        <g transform="translate(170 236) rotate(-22.25)">
+          <rect x="0"   y="-10" width="100" height="14" fill="#1e2a3a" stroke="#0a0f18" stroke-width="1"/>
+          <rect x="115" y="-10" width="100" height="14" fill="#1e2a3a" stroke="#0a0f18" stroke-width="1"/>
+          <rect x="230" y="-10" width="100" height="14" fill="#1e2a3a" stroke="#0a0f18" stroke-width="1"/>
+        </g>
+
+        <!-- DYNAMIC VENT on LOWER half of north (right) slope (below the reflective film) -->
+        <g transform="translate(860 207)">
+          <g>
+            <rect x="0" y="-8" width="90" height="12" fill="#cde2f0" stroke="#46627a" stroke-width="1.5"/>
+            <animateTransform attributeName="transform" type="rotate"
+                              values="-3; -55; -3" keyTimes="0; 0.5; 1"
+                              dur="5s" repeatCount="indefinite"/>
+          </g>
+          <circle cx="0" cy="0" r="3" fill="#46627a"/>
+          <g opacity="0.85">
+            <path d="M 50 -28 q 25 -14 50 -8" fill="none" stroke="#1a73a8" stroke-width="1.5" marker-end="url(#arrow-air)"/>
+            <path d="M 65 -4 q 25 -16 45 -10"  fill="none" stroke="#1a73a8" stroke-width="1.5" marker-end="url(#arrow-air)"/>
+            <animate attributeName="opacity" values="0.1; 1; 0.1" keyTimes="0; 0.5; 1" dur="5s" repeatCount="indefinite"/>
+          </g>
+        </g>
+
+        <!-- LOD plants : 3 levels (left = FSPM cucumber side view, middle = 3D box, right = 1D Beer-Lambert) -->
+
+        <!-- LOD 1 : FSPM cucumber, side view -->
+        <g transform="translate(280 460)">
+          <!-- main vertical stem -->
+          <path d="M 0 0 C -2 -50, 2 -100, 0 -150" fill="none" stroke="#5a3b1a" stroke-width="3"/>
+          <!-- tendrils (curly cucumber climbing tendrils) -->
+          <path d="M 4 -60 q 14 -4 18 -16 q 4 -10 -6 -14" fill="none" stroke="#7a5230" stroke-width="1.2"/>
+          <path d="M -4 -120 q -14 -4 -18 -16 q -4 -10 6 -14" fill="none" stroke="#7a5230" stroke-width="1.2"/>
+          <!-- palmate cucumber leaves (5-lobed), alternating sides -->
+          <g transform="translate(-3 -30) rotate(-30)">
+            <path d="M 0 0 L -14 -8 L -20 -22 L -10 -28 L 0 -22 L 10 -28 L 20 -22 L 14 -8 Z"
+                  fill="#2e7d32" stroke="#1f5722" stroke-width="0.8"/>
+            <line x1="0" y1="0" x2="0" y2="-22" stroke="#1f5722" stroke-width="0.6"/>
+          </g>
+          <g transform="translate(4 -55) rotate(40)">
+            <path d="M 0 0 L -16 -10 L -22 -24 L -12 -30 L 0 -24 L 12 -30 L 22 -24 L 16 -10 Z"
+                  fill="#2e7d32" stroke="#1f5722" stroke-width="0.8"/>
+            <line x1="0" y1="0" x2="0" y2="-24" stroke="#1f5722" stroke-width="0.6"/>
+          </g>
+          <g transform="translate(-3 -85) rotate(-35)">
+            <path d="M 0 0 L -18 -10 L -24 -26 L -12 -32 L 0 -26 L 12 -32 L 24 -26 L 18 -10 Z"
+                  fill="#3a8c3a" stroke="#1f5722" stroke-width="0.8"/>
+            <line x1="0" y1="0" x2="0" y2="-26" stroke="#1f5722" stroke-width="0.6"/>
+          </g>
+          <g transform="translate(4 -115) rotate(35)">
+            <path d="M 0 0 L -16 -10 L -22 -24 L -12 -30 L 0 -24 L 12 -30 L 22 -24 L 16 -10 Z"
+                  fill="#3a8c3a" stroke="#1f5722" stroke-width="0.8"/>
+            <line x1="0" y1="0" x2="0" y2="-24" stroke="#1f5722" stroke-width="0.6"/>
+          </g>
+          <g transform="translate(0 -140) rotate(-12)">
+            <path d="M 0 0 L -12 -8 L -18 -20 L -8 -26 L 0 -20 L 8 -26 L 18 -20 L 12 -8 Z"
+                  fill="#4ba14b" stroke="#1f5722" stroke-width="0.8"/>
+          </g>
+          <!-- a small yellow cucumber flower + small fruit -->
+          <circle cx="-12" cy="-72" r="3" fill="#e9c84a"/>
+          <ellipse cx="14" cy="-95" rx="3" ry="9" fill="#3aa14a" stroke="#1f5722" stroke-width="0.5" transform="rotate(20 14 -95)"/>
+          <text x="0" y="42" text-anchor="middle" font-size="13" font-style="italic" fill="#5a5a78">FSPM (per-leaf)</text>
+        </g>
+
+        <!-- LOD 2 : 3D box (canopy as a volume, perspective) -->
+        <g transform="translate(500 460)">
+          <!-- bottom face (parallelogram) -->
+          <path d="M -34 0 L 34 0 L 50 -14 L -18 -14 Z" fill="#2a6a2a" fill-opacity="0.55" stroke="#1f5722" stroke-width="1.2"/>
+          <!-- back face -->
+          <path d="M -18 -14 L 50 -14 L 50 -120 L -18 -120 Z" fill="#3a8c3a" fill-opacity="0.45" stroke="#1f5722" stroke-width="1.2"/>
+          <!-- front face -->
+          <path d="M -34 0 L 34 0 L 34 -106 L -34 -106 Z" fill="#3a8c3a" fill-opacity="0.85" stroke="#1f5722" stroke-width="1.2"/>
+          <!-- right side face -->
+          <path d="M 34 0 L 50 -14 L 50 -120 L 34 -106 Z" fill="#2e7d32" fill-opacity="0.75" stroke="#1f5722" stroke-width="1.2"/>
+          <!-- top face -->
+          <path d="M -34 -106 L 34 -106 L 50 -120 L -18 -120 Z" fill="#4ba14b" fill-opacity="0.85" stroke="#1f5722" stroke-width="1.2"/>
+          <text x="8" y="42" text-anchor="middle" font-size="13" font-style="italic" fill="#5a5a78">3D box</text>
+        </g>
+
+        <!-- LOD 3 : 1D Beer-Lambert, flat horizontal surface with absorbing rays -->
+        <g transform="translate(710 460)">
+          <!-- flat green slab, thin -->
+          <rect x="-50" y="-10" width="100" height="10" fill="#3a8c3a" fill-opacity="0.85" stroke="#1f5722" stroke-width="1.2"/>
+          <!-- sun rays entering from above (3 arrows attenuating) -->
+          <line x1="-32" y1="-90" x2="-32" y2="-12" stroke="#e9a84a" stroke-width="2"/>
+          <polygon points="-32,-10 -36,-18 -28,-18" fill="#e9a84a"/>
+          <line x1="0"   y1="-90" x2="0"   y2="-12" stroke="#e9a84a" stroke-width="2"/>
+          <polygon points="0,-10 -4,-18 4,-18" fill="#e9a84a"/>
+          <line x1="32"  y1="-90" x2="32"  y2="-12" stroke="#e9a84a" stroke-width="2"/>
+          <polygon points="32,-10 28,-18 36,-18" fill="#e9a84a"/>
+          <!-- attenuated rays exiting below (dashed, thinner) -->
+          <line x1="-32" y1="0" x2="-32" y2="18" stroke="#e9a84a" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+          <line x1="0"   y1="0" x2="0"   y2="22" stroke="#e9a84a" stroke-width="1" stroke-dasharray="3 2" opacity="0.45"/>
+          <line x1="32"  y1="0" x2="32"  y2="18" stroke="#e9a84a" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+          <text x="0" y="42" text-anchor="middle" font-size="13" font-style="italic" fill="#5a5a78">1D Beer-Lambert</text>
+        </g>
+
+        <!-- LOD ladder caption with arrows : placed ABOVE the tallest plant (FSPM top y=310) -->
+        <g>
+          <line x1="220" y1="290" x2="780" y2="290" stroke="#5a5a78" stroke-width="1" stroke-dasharray="3 4"/>
+          <text x="220" y="282" font-size="13" font-style="italic" fill="#5a5a78">↑ detail</text>
+          <text x="780" y="282" text-anchor="end" font-size="13" font-style="italic" fill="#5a5a78">↓ detail</text>
+        </g>
+
+        <!-- CO2 PUMP and dynamic bubbles spreading inside the greenhouse -->
+        <g transform="translate(870 405)">
+          <rect x="0" y="0" width="60" height="50" rx="4" fill="#3a4252" stroke="#1b232c" stroke-width="1.5"/>
+          <text x="30" y="22" text-anchor="middle" font-size="15" font-weight="700" fill="#cde2f0">CO₂</text>
+          <text x="30" y="38" text-anchor="middle" font-size="10" fill="#9ab3c6">PUMP</text>
+        </g>
+        <!-- CO2 bubbles : 9 circles with staggered rise + drift + fade animations -->
+        <g fill="#3aa6dc" fill-opacity="0.8">
+          <circle cx="895" cy="455" opacity="0" r="4">
+            <animate attributeName="cy" values="455; 220" dur="4.5s" begin="0s"   repeatCount="indefinite"/>
+            <animate attributeName="cx" values="895; 760" dur="4.5s" begin="0s"   repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.5s" begin="0s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="3">
+            <animate attributeName="cy" values="455; 240" dur="4.0s" begin="0.6s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="900; 720" dur="4.0s" begin="0.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.0s" begin="0.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="5">
+            <animate attributeName="cy" values="455; 200" dur="5.0s" begin="1.2s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="890; 680" dur="5.0s" begin="1.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="5.0s" begin="1.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="3">
+            <animate attributeName="cy" values="455; 260" dur="3.8s" begin="1.8s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="905; 620" dur="3.8s" begin="1.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="3.8s" begin="1.8s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="4">
+            <animate attributeName="cy" values="455; 230" dur="4.6s" begin="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="895; 540" dur="4.6s" begin="2.4s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.6s" begin="2.4s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="3.5">
+            <animate attributeName="cy" values="455; 250" dur="4.2s" begin="3.0s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="900; 460" dur="4.2s" begin="3.0s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.2s" begin="3.0s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="3">
+            <animate attributeName="cy" values="455; 280" dur="4.8s" begin="3.6s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="895; 380" dur="4.8s" begin="3.6s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.8s" begin="3.6s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="4">
+            <animate attributeName="cy" values="455; 240" dur="5.2s" begin="4.2s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="895; 320" dur="5.2s" begin="4.2s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="5.2s" begin="4.2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="895" cy="455" opacity="0" r="3.5">
+            <animate attributeName="cy" values="455; 260" dur="4.5s" begin="4.8s" repeatCount="indefinite"/>
+            <animate attributeName="cx" values="900; 250" dur="4.5s" begin="4.8s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0; 1; 0" dur="4.5s" begin="4.8s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+
+        <!-- LABELS with leader lines, all INSIDE viewBox -->
+        <g font-size="16" font-weight="600">
+          <!-- Insulation : top-left, pointing to west-wall hatched panel -->
+          <text x="-30" y="234" font-style="italic" fill="#a8852f">+ Insulation panel</text>
+          <text x="-30" y="252" font-size="14" font-style="italic" font-weight="400" fill="#8a6a25">added on existing wall</text>
+          <line x1="38" y1="260" x2="91" y2="320" stroke="#a8852f" stroke-width="1.2" marker-end="url(#arrow-leader)"/>
+
+          <!-- PV array : above slope -->
+          <text x="240" y="50" font-style="italic" fill="#1e2a3a">PV array</text>
+          <text x="240" y="68" font-size="14" font-style="italic" font-weight="400" fill="#3a4252">opaque · semi-transp · transp</text>
+          <line x1="280" y1="78" x2="310" y2="165" stroke="#1e2a3a" stroke-width="1.2" marker-end="url(#arrow-leader)"/>
+
+          <!-- Reflective film label : shifted right, leader adapted -->
+          <text x="490" y="40" font-style="italic" fill="#7a90a8">Reflective film</text>
+          <text x="490" y="58" font-size="14" font-style="italic" font-weight="400" fill="#5a7290">NIR-reflective cool roof</text>
+          <line x1="585" y1="66" x2="680" y2="120" stroke="#7a90a8" stroke-width="1.2" marker-end="url(#arrow-leader)"/>
+
+          <!-- Dynamic vent label : pulled away from the right wall, slightly down -->
+          <text x="970" y="285" text-anchor="end" font-style="italic" fill="#1a73a8">Dynamic vent</text>
+          <text x="970" y="303" text-anchor="end" font-size="14" font-style="italic" font-weight="400" fill="#3a6a86">set-point (T, RH, CO₂)</text>
+          <line x1="925" y1="275" x2="905" y2="225" stroke="#1a73a8" stroke-width="1.2" marker-end="url(#arrow-leader)"/>
+
+          <!-- CO2 injection : ABOVE the pump, centered -->
+          <text x="900" y="378" text-anchor="middle" font-style="italic" fill="#1a73a8">CO₂ injection</text>
+          <text x="900" y="396" text-anchor="middle" font-size="14" font-style="italic" font-weight="400" fill="#3a6a86">enrichment, day-time</text>
+
+          <!-- LOD ladder caption : ABOVE the LOD plants -->
+          <text x="500" y="248" text-anchor="middle" font-size="17" font-style="italic" fill="#5a5a78">Plant model · level of detail</text>
+        </g>
+      </svg>
+
+      <!-- ═══════════ COMPONENT LIBRARY (compact, right column) ═══════════ -->
+      <div class="reno-cats">
+        <div class="reno-cat">
+          <h4>Glazings <span style="font-weight:400; font-size:13px; color:var(--ink-dim);">(U in W/m²K)</span></h4>
+          <ul>
+            <li><b>Single glass</b> · U ≈ 5.8 W/m²K</li>
+            <li><b>Double glass, air gap</b> · U ≈ 2.9 W/m²K</li>
+            <li><b>Double glass, argon gap</b> · U ≈ 2.6 W/m²K</li>
+            <li><b>Single ETFE film</b> · τ ≈ 0.92 (PAR)</li>
+            <li><b>Twin-wall polycarbonate</b> · U ≈ 3.5 W/m²K</li>
+            <li><b>NIR-selective glass</b> (keeps PAR, cuts heat)</li>
+          </ul>
+        </div>
+        <div class="reno-cat">
+          <h4>Insulations <span style="font-weight:400; font-size:13px; color:var(--ink-dim);">(R in m²K/W)</span></h4>
+          <ul>
+            <li><b>Night cover</b> · R = 0.5 to 3.0 m²K/W</li>
+            <li><b>Chinese-type wall</b>: straw and brick mass</li>
+            <li><b>Sandwich wall</b>: modern insulated panel</li>
+            <li><b>Mineral wool</b>, <b>EPS foam</b></li>
+            <li><b>Phase-change materials</b> (RT18, bio)</li>
+          </ul>
+        </div>
+        <div class="reno-cat">
+          <h4>HVAC, screens, PV</h4>
+          <ul>
+            <li>Boilers (gas / oil / high-efficiency)</li>
+            <li>Heat pumps (air / ground)</li>
+            <li>Cogeneration, fogging, evaporative pad</li>
+            <li>Energy and shade screens</li>
+            <li>Solar panels: opaque, semi-transparent, transparent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 09: CONNECTED GREENHOUSE
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="7">
+    <header><h2>Connected greenhouse: digital twin perspective</h2></header>
+    <div class="duo-col" style="grid-template-columns: 0.82fr 1.18fr;">
+      <div class="card-row cols-1" style="display:flex; flex-direction:column; gap:18px; margin:0; align-self:start;">
+        <div class="card"><h4>Sensing</h4><p>RGB cameras → <b>SAM 3 + YOLO</b> for LAI tracking; T/RH/CO₂ probes; pyranometer; soil moisture.</p></div>
+        <div class="card"><h4>Integration in the model</h4><p>Each parameter obtained from the sensors network is put as an entry in the model, which then takes optimal decisions.</p></div>
+        <div class="card"><h4>Intelligent control</h4><p>Possibilities to predict the optimal vent opening times, screen deployment, irrigation triggering with weather prediction.</p></div>
+      </div>
+      <div>
+        <figure style="margin:0 0 16px;">
+          <img src="assets/savona_lai_overlay.jpg" alt="Savona pilot, SAM 3 + YOLO LAI tracking overlay"
+               style="width:100%; height:auto; max-height:210px; object-fit:cover; border-radius:10px; border:1px solid var(--ink-line);" />
+          <figcaption style="margin-top:8px; font-size:14px; color:var(--ink-dim); font-style:italic; text-align:center;">
+            Example of the segmentation overlay applied to the Wageningen "Autonomous Greenhouse Challenge 4th edition".
+          </figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="assets/data_pipeline_scheme.svg" alt="Data pipeline: camera → edge computer → cloud servers"
+               style="width:100%; height:auto; max-height:310px; object-fit:contain; border-radius:10px; border:1px solid var(--ink-line); background:#faf7ef;" />
+          <figcaption style="margin-top:8px; font-size:14px; color:var(--ink-dim); font-style:italic; text-align:center;">
+            Top-view camera streams to a local edge computer (SAM&nbsp;3 + YOLO inference), which sends LAI estimates to the GreenhousesJL backend; control actions return to the greenhouse.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 08: PILOT SITE IDENTIFICATION (Serre Bocage)
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="8">
+    <header><h2>Pilot site identification</h2></header>
+    <div class="duo-col" style="grid-template-columns: 1.25fr .75fr; align-items:stretch;">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <figure style="margin:0;">
+          <img src="assets/serre_bocage.jpg" alt="Serre Rigerie horticultural greenhouse, interior view"
+               style="width:100%; max-height:340px; object-fit:cover; border-radius:10px; border:1px solid var(--ink-line);" />
+          <figcaption style="margin-top:8px; font-size:14px; color:var(--ink-dim); font-style:italic; text-align:center;">
+            Serre Rigerie, interior view (ornamental crop, multi-span glass cover).
+          </figcaption>
+        </figure>
+        <figure style="margin:0;">
+          <img src="assets/serre_rigerie_3d.svg" alt="3D sketch of Serre Rigerie, 4-span gable greenhouse for GreenhousesJL import"
+               style="width:78%; max-height:300px; object-fit:contain; border-radius:10px; border:1px solid var(--ink-line); background:#faf7ef; display:block; margin:0 auto;" />
+          <figcaption style="margin-top:8px; font-size:14px; color:var(--ink-dim); font-style:italic; text-align:center;">
+            3D sketch ready for GreenhousesJL import: 4-span gable, benches inside; dimensions to confirm on site.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="card-row cols-1" style="display:flex; flex-direction:column; gap:12px; margin:0;">
+        <div class="card">
+          <h4>Location &amp; partner</h4>
+          <p>Chambéry, close to the lab for instrumentation and retrofit testing.</p>
+        </div>
+        <div class="card">
+          <h4>Structure</h4>
+          <p>Multi-span glass cover, steel frame, gutter-connected bays. Heating, ventilation and screens already in place; baseline U-values to be measured.</p>
+        </div>
+        <div class="card">
+          <h4>Crops</h4>
+          <p>Ornamental and edible nursery (potted hydrangeas, geraniums, herbs).</p>
+        </div>
+        <div class="card">
+          <h4>Measurement campaign (Agrithermic)</h4>
+          <p>testo Saveris&nbsp;2 loggers (T° &amp; RH), probes 10&nbsp;cm above the canopy, water in / out temperatures on the heating circuit.</p>
+        </div>
+        <div class="card">
+          <h4>Retrofit interest</h4>
+          <p>Candidate for: thermal screens upgrade, insulation panels on north wall, semi-transparent PV on the south slope; instrumentation easily tied to GreenhousesJL.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SLIDE 09: OUTLOOK & THESIS STATUS
+       ════════════════════════════════════════════════════════════ -->
+  <section class="slide" data-slide="9">
+    <header><h2>Outlook &amp; thesis roadmap</h2></header>
+    <div class="tri-col">
+      <div class="col">
+        <h3>Done</h3>
+        <ul>
+          <li>Modelica → Julia rewrite</li>
+          <li>3D MC backward + scatter</li>
+          <li>FSPM Pao cucumber port</li>
+          <li>Cross-validation ArchimedLight ±2 %</li>
+          <li>Agrivoltaic comparison in SamLab greenhouse</li>
+          <li>Density experiment 40 vs 80 plants</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>In progress</h3>
+        <ul>
+          <li>Full thermal coupling of the 80-plant matrix</li>
+          <li>SHGC + 1D Beer-Lambert fast mode</li>
+          <li>Wiring the materials library to the engine</li>
+          <li>LAI vision pipeline calibration on Savona</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h3>Next 12 months</h3>
+        <ul>
+          <li>Retrofit case studies (Genova, Savoie)</li>
+          <li>Closed-loop control prototype</li>
+          <li>Plant–plant competition (Kahlen 2007)</li>
+          <li>Open-source release + documentation</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accent-block">
+      <b>Thanks : Grazie : Merci</b> &middot; LOCIE (USMB) &amp; DIME (UniGe) &middot; ERMESS GREEN, Interreg ALCOTRA 2021/2027
+    </div>
+  </section>
+
+  </main>
+
+  <!-- Footer-page hidden stub (deck.js reads it) -->
+  <span id="footer-page" style="display:none;">01 / 8</span>
+
+  <!-- Footer persistant : financeur à gauche, universités à droite (slides 2-9) -->
+  <div class="footer-strip-persistent left">
+    <img src="assets/interreg_alcotra.png" alt="Interreg ALCOTRA" class="footer-interreg" />
+    <img src="assets/ermess_green.png" alt="ERMESS GREEN" class="footer-ermess" />
+  </div>
+  <div class="footer-strip-persistent right">
+    <img src="assets/usmb.png" alt="USMB" />
+    <img src="assets/UNIGE.png" alt="UniGe" />
+  </div>
+</div>
+
+<!-- Navigation (REQUIRED par deck.js) -->
+<nav class="nav">
+  <button id="prev" aria-label="Previous">‹</button>
+  <span id="counter">1 / 8</span>
+  <button id="next" aria-label="Next">›</button>
+</nav>
+
+<script src="deck.js"></script>
+<script>
+  // Active Lucide icons (idempotent : safe à appeler plusieurs fois)
+  if (window.lucide && typeof lucide.createIcons === 'function') {
+    lucide.createIcons();
+  } else {
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  }
+</script>
+</body>
+</html>

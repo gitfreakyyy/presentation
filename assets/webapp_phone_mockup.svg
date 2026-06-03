@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Inter, system-ui, sans-serif">
+  <!-- background -->
+  <rect width="600" height="360" fill="#faf7ef"/>
+
+  <!-- Phone frame (centered, no title overlay) -->
+  <g transform="translate(218 40)">
+    <!-- outer shell -->
+    <rect x="0" y="0" width="164" height="280" rx="22" ry="22" fill="#1b2228" stroke="#0a0f14" stroke-width="2"/>
+    <!-- inner bezel -->
+    <rect x="6" y="6" width="152" height="268" rx="16" ry="16" fill="#0a0f14"/>
+    <!-- speaker notch -->
+    <rect x="68" y="12" width="28" height="5" rx="2.5" fill="#3a4252"/>
+    <!-- screen -->
+    <rect x="10" y="22" width="144" height="248" rx="6" fill="#faf7ef"/>
+
+    <!-- App header bar (ERMESS GREEN style) -->
+    <rect x="10" y="22" width="144" height="34" fill="#2e7d32"/>
+    <!-- mini ERMESS-style logo : a green mountain/leaf abstracted -->
+    <g transform="translate(22 39)" fill="white">
+      <path d="M -8 4 L -4 -3 L 0 1 L 5 -6 L 10 4 Z"/>
+      <text x="16" y="3" font-size="9" font-weight="700" letter-spacing="0.5">ERMESS</text>
+    </g>
+    <text x="148" y="43" text-anchor="end" font-size="8" fill="rgba(255,255,255,0.85)">GREEN</text>
+
+    <!-- Greeting -->
+    <text x="20" y="76" font-size="9" font-style="italic" fill="#666">Good morning, Melchior</text>
+    <text x="20" y="92" font-size="12" font-weight="700" fill="#1b2620">Savona greenhouse</text>
+
+    <!-- Status pill row -->
+    <g font-size="8" fill="#1b2620">
+      <rect x="20" y="100" width="38" height="20" rx="4" fill="#e7f1e9"/>
+      <text x="39" y="108" text-anchor="middle" font-size="7" fill="#2e7d32" font-weight="600">T_air</text>
+      <text x="39" y="117" text-anchor="middle" font-size="9" font-weight="700">21.4°</text>
+
+      <rect x="63" y="100" width="38" height="20" rx="4" fill="#e7f1e9"/>
+      <text x="82" y="108" text-anchor="middle" font-size="7" fill="#2e7d32" font-weight="600">RH</text>
+      <text x="82" y="117" text-anchor="middle" font-size="9" font-weight="700">68 %</text>
+
+      <rect x="106" y="100" width="38" height="20" rx="4" fill="#e7f1e9"/>
+      <text x="125" y="108" text-anchor="middle" font-size="7" fill="#2e7d32" font-weight="600">CO₂</text>
+      <text x="125" y="117" text-anchor="middle" font-size="9" font-weight="700">420</text>
+    </g>
+
+    <!-- 3D mini greenhouse render placeholder -->
+    <rect x="20" y="128" width="124" height="60" rx="6" fill="#eef4f7" stroke="#cbd5dd" stroke-width="0.8"/>
+    <!-- mini gable -->
+    <path d="M 30 178 L 30 162 L 82 138 L 134 162 L 134 178 Z" fill="#a8c2d4" stroke="#46627a" stroke-width="0.8"/>
+    <!-- pv strips on roof -->
+    <line x1="55" y1="153" x2="60" y2="173" stroke="#1e2a3a" stroke-width="2"/>
+    <line x1="72" y1="148" x2="78" y2="172" stroke="#1e2a3a" stroke-width="2"/>
+    <line x1="88" y1="146" x2="96" y2="172" stroke="#1e2a3a" stroke-width="2"/>
+    <!-- plants -->
+    <circle cx="45" cy="175" r="3" fill="#2e7d32"/>
+    <circle cx="65" cy="175" r="3" fill="#2e7d32"/>
+    <circle cx="82" cy="175" r="3" fill="#2e7d32"/>
+    <circle cx="100" cy="175" r="3" fill="#2e7d32"/>
+    <circle cx="118" cy="175" r="3" fill="#2e7d32"/>
+
+    <!-- card : T_air predicted -->
+    <rect x="20" y="196" width="124" height="30" rx="6" fill="#ffffff" stroke="#cbd5dd" stroke-width="0.6"/>
+    <text x="26" y="208" font-size="7" fill="#5e6c83" font-weight="600">PREDICTED T_air (24 h)</text>
+    <!-- mini sparkline -->
+    <polyline points="26,222 36,220 46,217 56,212 66,209 76,210 86,213 96,218 106,221 116,222 126,220 136,219"
+              fill="none" stroke="#1a73a8" stroke-width="1.5"/>
+
+    <!-- Action button -->
+    <rect x="20" y="234" width="124" height="22" rx="11" fill="#2e7d32"/>
+    <text x="82" y="248" text-anchor="middle" font-size="9" fill="white" font-weight="700">Try retrofit scenario →</text>
+
+    <!-- bottom tab bar -->
+    <rect x="10" y="262" width="144" height="14" rx="0" fill="#f3eee6"/>
+    <circle cx="30"  cy="269" r="3" fill="#2e7d32"/>
+    <circle cx="70"  cy="269" r="3" fill="#cbd5dd"/>
+    <circle cx="110" cy="269" r="3" fill="#cbd5dd"/>
+    <circle cx="140" cy="269" r="3" fill="#cbd5dd"/>
+  </g>
+
+  <!-- side annotations (compact) -->
+  <g font-size="12" fill="#444">
+    <text x="20" y="80" font-style="italic" fill="#2e7d32" font-weight="600">Live data</text>
+    <text x="20" y="98">T, RH, CO₂, I_glob</text>
+    <text x="20" y="160" font-style="italic" fill="#2e7d32" font-weight="600">3D viewer</text>
+    <text x="20" y="178">scene + PV layouts</text>
+    <text x="20" y="240" font-style="italic" fill="#2e7d32" font-weight="600">Retrofit</text>
+    <text x="20" y="258">drop-in materials</text>
+  </g>
+  <g font-size="12" fill="#444">
+    <text x="580" y="80" text-anchor="end" font-style="italic" fill="#2e7d32" font-weight="600">Predictions</text>
+    <text x="580" y="98" text-anchor="end">24 h T, RH forecast</text>
+    <text x="580" y="160" text-anchor="end" font-style="italic" fill="#2e7d32" font-weight="600">Decision support</text>
+    <text x="580" y="178" text-anchor="end">screen + vent advice</text>
+    <text x="580" y="240" text-anchor="end" font-style="italic" fill="#2e7d32" font-weight="600">Branding</text>
+    <text x="580" y="258" text-anchor="end">ERMESS GREEN</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" font-family="Inter, system-ui, sans-serif">
+  <!-- background -->
+  <rect width="600" height="360" fill="#faf7ef"/>
+
+  <!-- title -->
+  <text x="300" y="32" text-anchor="middle" font-family="Iowan Old Style, Palatino, serif"
+        font-style="italic" font-size="22" fill="#1b2620">Closed control loop</text>
+  <text x="300" y="54" text-anchor="middle" font-size="13" fill="#555">T_air setpoint and ventilation action</text>
+
+  <!-- axes -->
+  <line x1="60" y1="80" x2="60" y2="240" stroke="#5e6c83" stroke-width="1.5"/>
+  <line x1="60" y1="240" x2="560" y2="240" stroke="#5e6c83" stroke-width="1.5"/>
+  <text x="32" y="160" text-anchor="middle" font-size="12" fill="#5e6c83"
+        transform="rotate(-90 32 160)">T_air [°C]</text>
+  <text x="310" y="298" text-anchor="middle" font-size="12" fill="#5e6c83">Hour of day</text>
+
+  <!-- y ticks -->
+  <g font-size="11" fill="#5e6c83">
+    <line x1="55" y1="100" x2="60" y2="100" stroke="#5e6c83"/>
+    <text x="50" y="104" text-anchor="end">25</text>
+    <line x1="55" y1="170" x2="60" y2="170" stroke="#5e6c83"/>
+    <text x="50" y="174" text-anchor="end">20</text>
+    <line x1="55" y1="240" x2="60" y2="240" stroke="#5e6c83"/>
+    <text x="50" y="244" text-anchor="end">15</text>
+  </g>
+  <g font-size="11" fill="#5e6c83">
+    <line x1="60"  y1="240" x2="60"  y2="245" stroke="#5e6c83"/>
+    <text x="60"  y="258" text-anchor="middle">0</text>
+    <line x1="185" y1="240" x2="185" y2="245" stroke="#5e6c83"/>
+    <text x="185" y="258" text-anchor="middle">6</text>
+    <line x1="310" y1="240" x2="310" y2="245" stroke="#5e6c83"/>
+    <text x="310" y="258" text-anchor="middle">12</text>
+    <line x1="435" y1="240" x2="435" y2="245" stroke="#5e6c83"/>
+    <text x="435" y="258" text-anchor="middle">18</text>
+    <line x1="560" y1="240" x2="560" y2="245" stroke="#5e6c83"/>
+    <text x="560" y="258" text-anchor="middle">24</text>
+  </g>
+
+  <!-- setpoint band (target 20-22 °C) -->
+  <rect x="60" y="142" width="500" height="42" fill="#2e7d32" fill-opacity="0.10"/>
+  <line x1="60" y1="142" x2="560" y2="142" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <line x1="60" y1="184" x2="560" y2="184" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="555" y="138" text-anchor="end" font-size="11" font-style="italic" fill="#2e7d32">setpoint band</text>
+
+  <!-- T_air curve (cool night, climbs morning, vented midday, falls evening) -->
+  <path d="M 60 220 L 90 226 L 120 230 L 150 224 L 185 210 L 220 190 L 255 165 L 285 142 L 310 132 L 335 138 L 360 145 L 395 155 L 435 175 L 470 200 L 505 218 L 540 224 L 560 226"
+        fill="none" stroke="#1a73a8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- legend label -->
+  <circle cx="78" cy="84" r="5" fill="#1a73a8"/>
+  <text x="90" y="88" font-size="13" fill="#222">T_air (measured)</text>
+
+  <!-- vent action timeline (under x axis) -->
+  <text x="60" y="312" font-size="12" fill="#5e6c83" font-style="italic">vent</text>
+  <rect x="60"  y="320" width="225" height="14" fill="#cccccc" rx="3"/>     <!-- closed -->
+  <rect x="285" y="320" width="150" height="14" fill="#c46a1e" rx="3"/>      <!-- open -->
+  <rect x="435" y="320" width="125" height="14" fill="#cccccc" rx="3"/>     <!-- closed -->
+  <text x="172" y="332" text-anchor="middle" font-size="11" fill="#444">closed</text>
+  <text x="360" y="332" text-anchor="middle" font-size="11" fill="white" font-weight="600">open</text>
+  <text x="497" y="332" text-anchor="middle" font-size="11" fill="#444">closed</text>
+</svg>
